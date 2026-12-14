@@ -19,10 +19,26 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 # StaticFiles	Serves CSS, images and other static assets
 # FileResponse	Returns a file as an HTTP response
 
+
+
+
+
+
+
+
+
 app = FastAPI(
     title="Iron front api",
     version="0.1.0"
 )
+
+
+
+
+
+
+
+
 
 app.mount(
     "/static",
@@ -31,6 +47,14 @@ app.mount(
 )
 # This makes your frontend files accessible through URLs.
 
+
+
+
+
+
+
+
+#fast api
 @app.get("/api/health")
 def health_check():
     return {"status": "online"}
@@ -42,12 +66,26 @@ def health_check():
 # /redoc	200 OK	ReDoc works
 
 
+
+
+
+
+
+
 @app.get("/", include_in_schema=False)
 def homepage():
     return FileResponse(FRONTEND_DIR / "index.html")
 
 # include_in_schema=False hides this route from 
 # Swagger documentation while keeping it accessible in the browser.
+
+
+
+
+
+
+
+
 
 
 # Pydantic, BaseModel and Field
@@ -67,15 +105,110 @@ def create_unit(unit):
 # The current endpoint validates and returns the submitted data. It doesn't save anything yet.
 
 
+
+
+
+
+
+
+
 sample_unit = {
     3: "name"
 }
-
 # HTTPException
-@app.get("api/unit/3") # {unitid}
+
+@app.get("api/unit/3", response_model=Unit) # {unitid}
 def get_unit(unitid):
 
     if sample_unit is None:
         raise HTTPException(status_code=404, )
 
     return sample_unit
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+from typing import Literal
+
+from fastapi import Cookie, Response
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@app.post("/api/theme/{theme}")
+def set_theme(theme: Literal["light", "dark"], response: Response):
+    response.set_cookie(key="theme", value=theme, max_age=3600)
+    return {"theme": theme}
+
+
+@app.get("/api/theme")
+def get_theme(theme: str = Cookie(default="light")):
+    return {"theme": theme}
