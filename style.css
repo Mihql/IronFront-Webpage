@@ -1,0 +1,165 @@
+/* Shared colors and page width */
+:root {
+  --ink: #17231f;
+  --paper: #f3efde;
+  --gold: #f4bc54;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 1rem/1.55 "Segoe UI", Arial, sans-serif;
+}
+
+.wrap {
+  width: min(86%, 1160px);
+  margin: auto;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.brand, h1, h2 {
+  font: normal 1.65rem/1 Impact, "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+}
+
+/* Header */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px 0;
+}
+
+.brand::before {
+  content: "❯❯";
+  color: var(--gold);
+  margin-right: 12px;
+  font-size: 0.75em;
+}
+
+.status, .label, li::before {
+  font: bold 0.8rem/1.4 Consolas, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* The left side of the illustration is clear for the title. */
+.hero {
+  background: #eee4c9 url("outpost.webp") center / 100% 100% no-repeat;
+  color: var(--ink);
+  padding: clamp(64px, 7vw, 140px) 0;
+}
+
+.label {
+  color: #884321;
+}
+
+h1 {
+  font-size: clamp(4rem, 9vw, 9rem);
+  margin: 16px 0;
+}
+
+.intro {
+  max-width: min(42%, 440px);
+  font-size: 1.15rem;
+}
+
+a {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 22px;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+a span {
+  color: var(--gold);
+  margin-left: 16px;
+}
+
+a:hover, a:focus-visible {
+  background: #365345;
+  text-decoration: underline;
+}
+
+/* Three steps */
+.guide {
+  padding: 48px 0;
+}
+
+h2 {
+  font-size: 2.75rem;
+}
+
+ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  list-style: none;
+  padding: 0;
+  margin: 32px 0;
+}
+
+li {
+  border-top: 1px solid #65736b;
+  padding-top: 16px;
+}
+
+li::before {
+  content: counter(list-item, decimal-leading-zero) " /";
+}
+
+h3 {
+  margin: 6px 0;
+  font-size: 1.35rem;
+}
+
+li p, .note {
+  color: #c2ccc3;
+}
+
+.note {
+  font-size: 0.9rem;
+}
+
+/* Move the illustration below the text on narrow screens. */
+@media (max-width: 1050px) {
+  .hero {
+    background-position: right bottom;
+    background-size: 100% auto;
+    padding: 44px 0 39vw;
+  }
+
+  .intro {
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 700px) {
+  ol {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    background-size: 155% auto;
+    padding-bottom: 61vw;
+  }
+
+  h1 {
+    font-size: 16vw;
+  }
+
+  .status {
+    font-size: 0.68rem;
+  }
+}
