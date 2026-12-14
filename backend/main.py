@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 
 from fastapi.responses import FileResponse
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 
 
@@ -67,8 +67,15 @@ def create_unit(unit):
 # The current endpoint validates and returns the submitted data. It doesn't save anything yet.
 
 
+sample_unit = {
+    3: "name"
+}
 
 # HTTPException
 @app.get("api/unit/3") # {unitid}
 def get_unit(unitid):
-    
+
+    if sample_unit is None:
+        raise HTTPException(status_code=404, )
+
+    return sample_unit
